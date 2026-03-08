@@ -1,0 +1,2 @@
+# Fix Tab completion for pdb across readline backends.
+import readline; readline.parse_and_bind('bind ^I rl_complete' if 'libedit' in ((getattr(readline, '__doc__', '') or '').lower()) else 'tab: complete')
