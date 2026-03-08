@@ -327,6 +327,20 @@ class TransformerLM(nn.Module):
                  device=None,
                  dtype=None):
         super().__init__()
+        print(
+            "TransformerLM.__init__ args:",
+            {
+                "vocab_size": vocab_size,
+                "context_length": context_length,
+                "num_layers": num_layers,
+                "d_model": d_model,
+                "num_heads": num_heads,
+                "d_ff": d_ff,
+                "rope_theta": rope_theta,
+                "device": device,
+                "dtype": dtype,
+            },
+        )
         kw = dict(device=device, dtype=dtype)
 
         # token embedding  (no separate pos-emb: RoPE lives inside blocks)
